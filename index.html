@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ivan Maxime | GIS Analyst & Data Scientist</title>
+  <!-- Google Font: Ubuntu -->
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Global Styles */
+    body {
+      margin: 0;
+      font-family: 'Ubuntu', sans-serif;
+      line-height: 1.6;
+      color: #222;
+    }
+
+    h1, h2, h3 {
+      margin: 0 0 1rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #0d6efd;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: #084298;
+    }
+
+    .secondary-btn {
+      background: #6c757d;
+      margin-left: 10px;
+    }
+
+    .secondary-btn:hover {
+      background: #495057;
+    }
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #222; /* same as footer */
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.navbar .logo {
+  font-weight: 700;
+  color: #ffc107; /* gold to contrast dark background */
+  font-size: 1.2rem;
+}
+
+.nav-links {
+  list-style: none; /* remove bullets */
+  display: flex;    /* horizontal inline */
+  gap: 25px;        /* spacing between menu items */
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #fff;      /* white text for readability */
+  font-weight: 500;
+  padding: 5px 10px;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+  color: #ffc107;   /* gold hover */
+}
+
+
+
+    /* Hero Section */
+    #hero {
+      background: url('images/hero-bg.jpg') no-repeat center center/cover;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-overlay {
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 30px;
+      color: white;
+      border-radius: 10px;
+    }
+
+    .hero-overlay h1 {
+      font-size: 3rem;
+    }
+
+    .hero-overlay h2 {
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    /* About Section */
+    #about {
+      background: #f8f9fa;
+      border-radius: 12px;
+      margin-top: 40px;
+      padding: 60px 20px;
+    }
+
+    .about-container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .about-photo {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      object-fit: cover;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+      border: 4px solid white;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .about-photo:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .about-text {
+      flex: 1;
+      min-width: 300px;
+      max-width: 650px;
+      font-size: 1.05rem;
+      color: #333;
+    }
+
+    .focus-list {
+      margin: 15px 0;
+      padding-left: 20px;
+      list-style: disc;
+    }
+
+    .about-buttons {
+      margin-top: 20px;
+    }
+
+    /* Projects */
+/* Projects Section */
+#projects h3 {
+  margin-top: 40px;
+  text-align: left;
+  color: #0d6efd;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.project-card {
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.tech {
+  display: block;
+  font-size: 0.9rem;
+  color: #555;
+  margin: 5px 0;
+}
+
+.project-links a {
+  display: inline-block;
+  margin: 5px;
+  color: #fff;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 5px;
+  text-decoration: none;
+  background: #6c757d;
+  transition: background 0.3s ease;
+}
+
+.project-links a:hover {
+  background: #495057;
+}
+
+
+/* Skills Section */
+#skills {
+  background: linear-gradient(to right, #0d6efd, #6c757d);
+  color: #fff;
+  padding: 60px 20px;
+  font-family: 'Ubuntu', sans-serif;
+}
+
+#skills h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.skills-category {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skills-category:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+.skills-category h3 {
+  margin-bottom: 15px;
+  color: #fff;
+  text-align: center;
+  font-size: 1.5rem;
+}
+
+.skills-category ul {
+  list-style: none;
+  padding: 0;
+}
+
+.skills-category ul li {
+  margin-bottom: 10px;
+  font-size: 1.1rem;
+  padding-left: 10px;
+  position: relative;
+}
+
+.skills-category ul li::before {
+  content: '•';
+  color: #ffc107;
+  position: absolute;
+  left: 0;
+  font-size: 1.3rem;
+}
+
+/* Contact Me Section */
+#contact {
+  background: #f8f9fa;
+  color: #333;
+  padding: 60px 20px;
+  font-family: 'Ubuntu', sans-serif;
+}
+
+#contact h2 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: #0d6efd;
+}
+
+.contact-container {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-info p {
+  font-size: 1.2rem;
+  margin: 10px 0;
+}
+
+.contact-info a {
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+}
+
+.social-media {
+  margin-top: 30px;
+}
+
+.social-media a {
+  display: inline-block;
+  margin: 10px 15px;
+  padding: 10px 20px;
+  color: #fff;
+  background: #6c757d;
+  text-decoration: none;
+  border-radius: 5px;
+  transition: background 0.3s ease;
+}
+
+.social-media a:hover {
+  background: #495057;
+}
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #222;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+<header>
+  <nav class="navbar">
+    <div class="logo">Ivan Maxime</div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+
+  <!-- Hero Section -->
+  <section id="hero">
+    <div class="hero-overlay">
+      <h1>Ivan Maxime GIRITUZE IHIRWE</h1>
+      <h2>GIS Analyst & Data Scientist</h2>
+      <p>Turning data and maps into actionable insights.</p>
+      <a href="#projects" class="btn">View My Work</a>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about-container">
+      <img src="images/passport-photo.jpg" alt="Ivan Maxime" class="about-photo">
+      <div class="about-text">
+        <p>Hello! I'm <strong>Ivan Maxime GIRITUZE IHIRWE</strong>, a passionate 
+        <strong>GIS Analyst</strong> and <strong>Data Scientist</strong> with a growing interest in 
+        <strong>Financial Engineering</strong>.</p>
+
+        <p>I hold a <strong>Bachelor's degree in Geography (Urban Planning)</strong> from the University of Rwanda 
+        and I'm currently pursuing an <strong>MSc in Financial Engineering</strong>. 
+        I have strengthened my expertise through <strong>Esri's GIS certifications</strong>, 
+        the <strong>Data Science DTP Program</strong>, and the <strong>ALX Data Analytics Program</strong>.</p>
+
+        <p>My focus areas include:</p>
+        <ul class="focus-list">
+          <li><strong>GIS & Spatial Analysis:</strong> Spatial data modeling, infrastructure planning, geodatabase design.</li>
+          <li><strong>Data Science & Analytics:</strong> Data wrangling (Python, pandas), visualization (Power BI, Tableau), machine learning, and statistical analysis.</li>
+          <li><strong>Financial Engineering:</strong> Risk modeling, forecasting, and quantitative investment analysis.</li>
+        </ul>
+
+        <p>I’m driven by a passion for solving real-world problems — from mapping urban networks to optimizing energy systems 
+        and analyzing financial risks.</p>
+
+        <div class="about-buttons">
+          <a href="documents/ivan-cv.pdf" class="btn" download>Download CV</a>
+          <a href="#contact" class="btn secondary-btn">Contact Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- Projects Section -->
+<section id="projects">
+  <h2>Projects</h2>
+
+  <h3>GIS Projects</h3>
+  <div class="projects-grid">
+    <!-- GIS Project 1 -->
+    <div class="project-card">
+      <img src="images/gis-project1.jpg" alt="Kigali Streetlight Coverage">
+      <h3>Kigali Streetlight Coverage</h3>
+      <p>In this project, I analyzed the spatial distribution of street lighting across Kigali to identify poorly lit areas and areas needing improvement. The focus was on urban infrastructure planning, and I used ArcGIS and QGIS for mapping and Python for data processing. This work highlights my expertise in urban planning, geospatial analysis, and infrastructure optimization.</p>
+      <span class="tech">ArcGIS, QGIS, Python</span>
+      <div class="project-links">
+        <a href="https://github.com/yourusername/gis-project1" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <!-- GIS Project 2 -->
+    <div class="project-card">
+      <img src="images/gis-project2.jpg" alt="Flood Risk Mapping">
+      <h3>Flood Risk Mapping</h3>
+      <p>This project involved identifying flood-prone zones using Digital Elevation Models (DEM) and rainfall data. By modeling water accumulation and potential flood areas, I demonstrated skills in environmental risk assessment, hydrology mapping, and GIS-based disaster management, using QGIS, Python, and SRTM DEM data.</p>
+      <span class="tech">QGIS, Python, SRTM DEM</span>
+      <div class="project-links">
+        <a href="https://github.com/yourusername/gis-project2" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <!-- GIS Project 3 -->
+    <div class="project-card">
+      <img src="images/gis-project3.jpg" alt="Population Density Heatmap">
+      <h3>Population Density Heatmap</h3>
+      <p>I created high-resolution population density maps using raster datasets from WorldPop. The project focused on urban population analysis, demographic studies, and spatial distribution planning, showcasing my ability to work with large geospatial datasets in QGIS and Python.</p>
+      <span class="tech">QGIS, Python, WorldPop</span>
+      <div class="project-links">
+        <a href="https://github.com/yourusername/gis-project3" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <!-- GIS Project 4 -->
+    <div class="project-card">
+      <img src="images/gis-project4.jpg" alt="Land Use / Land Cover Change Detection">
+      <h3>Land Use / Land Cover Change Detection</h3>
+      <p>In this project, I tracked urban expansion and changes in land use using Sentinel-2 satellite imagery. This work highlights my skills in remote sensing, temporal analysis, and urban planning, using QGIS, Python, and raster analysis techniques.</p>
+      <span class="tech">QGIS, Sentinel-2, Python</span>
+      <div class="project-links">
+        <a href="https://github.com/yourusername/gis-project4" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <!-- GIS Project 5 -->
+    <div class="project-card">
+      <img src="images/gis-project5.jpeg" alt="Urban Heat Island Mapping">
+      <h3>Urban Heat Island Mapping</h3>
+      <p>Using thermal bands from Landsat imagery, I mapped urban heat islands in Kigali to identify hotspots contributing to higher local temperatures. The focus was on environmental monitoring, climate adaptation, and urban sustainability, leveraging QGIS, Landsat data, and Python.</p>
+      <span class="tech">QGIS, Landsat, Python</span>
+      <div class="project-links">
+        <a href="https://github.com/yourusername/gis-project5" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </div>
+
+  <h3>Data Science Projects</h3>
+  <div class="projects-grid">
+    <!-- DS Project 1 -->
+    <div class="project-card">
+      <img src="images/ds-project1.jpg" alt="Carbon Emission Dashboard">
+      <h3>Carbon Emission Dashboard</h3>
+      <p>I developed an interactive dashboard to track carbon emissions by sector using global datasets. The project emphasizes environmental analytics, data visualization, and sustainable planning, using Python, Pandas, and Plotly to deliver clear insights for decision-making.</p>
+      <span class="tech">Python, Pandas, Plotly</span>
+      <div class="project-links">
+        <a href="https://github.com/yourusername/ds-project1" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <!-- DS Project 2 -->
+    <div class="project-card">
+      <img src="images/ds-project2.jpg" alt="Weather Forecast Analysis">
+      <h3>Weather Forecast Analysis</h3>
+      <p>This project analyzed historical weather datasets to identify trends and patterns in temperature, rainfall, and other climatic variables. It demonstrates my expertise in data preprocessing, trend analysis, and visualization, using Python, Pandas, and Matplotlib.</p>
+      <span class="tech">Python, Pandas, Matplotlib</span>
+      <div class="project-links">
+        <a href="https://github.com/yourusername/ds-project2" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <!-- DS Project 3 -->
+    <div class="project-card">
+      <img src="images/ds-project3.jpg" alt="Financial Time Series Forecasting">
+      <h3>Financial Time Series Forecasting</h3>
+      <p>I applied machine learning models to forecast financial time series data such as stock prices and currency trends. This project highlights my skills in predictive analytics, financial modeling, and Python programming, using Pandas, Prophet, and scikit-learn.</p>
+      <span class="tech">Python, Pandas, Prophet, scikit-learn</span>
+      <div class="project-links">
+        <a href="https://github.com/yourusername/ds-project3" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <!-- DS Project 4 -->
+    <div class="project-card">
+      <img src="images/ds-project4.jpg" alt="Housing Price Prediction">
+      <h3>Housing Price Prediction</h3>
+      <p>In this project, I built predictive models for housing prices using open datasets. The focus was on data-driven decision making, regression analysis, and real estate analytics, leveraging Python, Pandas, and scikit-learn to deliver actionable insights.</p>
+      <span class="tech">Python, Pandas, scikit-learn</span>
+      <div class="project-links">
+        <a href="https://github.com/yourusername/ds-project4" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <!-- DS Project 5 -->
+    <div class="project-card">
+      <img src="images/ds-project5.jpg" alt="Natural Disaster Impact Analysis">
+      <h3>Natural Disaster Impact Analysis</h3>
+      <p>I analyzed historical data on natural disasters to identify high-risk zones and potential impacts on populations and infrastructure. The project demonstrates expertise in disaster risk assessment, data visualization, and geospatial analysis, using Python, Pandas, Plotly, and QGIS.</p>
+      <span class="tech">Python, Pandas, Plotly, QGIS</span>
+      <div class="project-links">
+        <a href="https://github.com/yourusername/ds-project5" target="_blank">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+  <!-- Skills Section -->
+<section id="skills">
+  <div class="skills-container">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <!-- GIS Skills -->
+      <div class="skills-category">
+        <h3>GIS Skills</h3>
+        <ul>
+          <li>Spatial Analysis & Mapping</li>
+          <li>Remote Sensing & Land Cover Analysis</li>
+          <li>Geospatial Data Management</li>
+        </ul>
+      </div>
+
+      <!-- Data Science Skills -->
+      <div class="skills-category">
+        <h3>Data Science Skills</h3>
+        <ul>
+          <li>Data Analysis & Visualization</li>
+          <li>Machine Learning & Predictive Modeling</li>
+          <li>Statistical Analysis & Reporting</li>
+          <li>Data Cleaning & Preprocessing</li>
+        </ul>
+      </div>
+
+      <!-- Financial Skills -->
+      <div class="skills-category">
+        <h3>Financial & Analytical Skills</h3>
+        <ul>
+          <li>Financial Modeling & Forecasting</li>
+          <li>Business & Investment Analytics</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Contact Me Section -->
+<section id="contact">
+  <div class="contact-container">
+    <h2>Contact Me</h2>
+    
+    <div class="contact-info">
+      <p><strong>Phone:</strong> +250 789 624 164</p>
+      <p><strong>Email:</strong> <a href="mailto:ivanmaximegirituze@gmail.com">ivanmaximegirituze@gmail.com</a></p>
+    </div>
+
+    <div class="social-media">
+      <a href="https://www.facebook.com/profile.php?id=61553671828707" target="_blank">Facebook</a>
+      <a href="https://www.instagram.com/ivan_maxime_/?hl=en" target="_blank">Instagram</a>
+      <a href="https://x.com/GirituzeM" target="_blank">Twitter</a>
+      <a href="#" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Ivan Maxime. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
